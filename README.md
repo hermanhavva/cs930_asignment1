@@ -16,9 +16,10 @@ uv run ruff check .
 uv run ruff format --check .
 ```
 
-There are 38 deterministic tests, including the published 144-bit collision,
+There are 54 deterministic tests, including the published 144-bit collision,
 algebraic identities at submitted primes, encoding and malformed inputs,
-seeded search, negative certificates and campaign integrity. No timing
+seeded search, exhaustive small-field classes, verifier independence, CLI
+failures, negative certificates, interruption/resume and campaign integrity. No timing
 assertions or numeric coverage threshold are imposed.
 
 ## Find and replay a collision
@@ -50,7 +51,9 @@ uv run python -m champ_experiment benchmark --config experiments/final.json --ou
 uv run python -m champ_experiment plot --input results/reproduction.jsonl
 ```
 
-The default output is `results/final.jsonl`. Reusing an output resumes it
+The archived final campaign used the original collection-time source and
+38-test suite. Tests contribute to the provenance hash, so the expanded suite
+requires a fresh output for collection. The default output is `results/final.jsonl`. Reusing an output resumes it
 without duplicating finished trials. Source/configuration and environment must
 match the manifest. A docs-only commit may follow collection. One process may
 write each output; incomplete malformed JSONL lines require inspection.
@@ -77,7 +80,8 @@ Use four spaces, Ruff formatting, snake_case functions and type annotations
 for module interfaces. Keep mathematical computation separate from filesystem
 orchestration; prefer plain functions and immutable records over speculative
 frameworks. Tests should cover a mathematical invariant or observable failure.
-Commit subjects use `feat:`, `fix:` or `docs:` plus a clear imperative summary.
+Work on a non-main branch. Commit subjects use `feat:`, `fix:`, `test:` or
+`docs:` plus a clear imperative summary.
 PRs should describe the change, source attribution and validation commands;
 include figure comparisons when changing analysis.
 
