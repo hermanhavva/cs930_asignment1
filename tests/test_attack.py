@@ -77,3 +77,32 @@ def test_reject_forged_certificates():
         Certificate.from_dict(bad)
     # Labels explain the search but are not used as verification evidence.
     assert verify(replace(good, class_label=(7, 8, 9))) == verify(good)
+
+
+def test_duplicate_draws_do_not_count_as_unique_samples(monkeypatch):
+    import champ_experiment.attack as attack
+
+    draws = iter([0, 0, 1])
+
+    class ControlledRandom:
+        def __init__(self, seed):
+            pass
+
+        def getrandbits(self, length):
+            return next(draws)
+
+    monkeypatch.setattr(attack.random, "Random", ControlledRandom)
+    result = search(Champ(101), seed=0, max_samples=2, timeout_seconds=10)
+    assert result.unique_samples == 2
+    assert result.duplicate_draws == 1
+
+
+def test_timeout_after_one_sample_preserves_counters(monkeypatch):
+    import champ_experiment.attack as attack
+
+    clock = iter([0.0, 0.0, 2.0, 2.0])
+    monkeypatch.setattr(attack, "perf_counter", lambda: next(clock))
+    result = search(Champ(101), seed=0, max_samples=100, timeout_seconds=1)
+    assert result.status == "exhausted"
+    assert result.unique_samples == result.stored_records == 1
+    assert result.certificate is None
