@@ -1,0 +1,22 @@
+[project]
+name = "champ-experiment"
+version = "0.1.0"
+description = "Reproducible commuting-palindrome collision experiments for CHAMP"
+requires-python = ">=3.13"
+dependencies = ["matplotlib>=3.10,<4"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[dependency-groups]
+dev = ["pytest>=8,<10", "ruff>=0.14,<1"]
+
+[tool.ruff]
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
