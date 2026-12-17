@@ -10,7 +10,7 @@ verified collisions. Raw data, certificates, figures, a four-page report draft
 and video outline are present. Report/AI declarations still require personal
 student review; actual narrated video is pending. No C differential check,
 full-size search, optional mitigation bonus or publication has been performed.
-The five local milestone commits preserve actual development history.
+The five local milestone commits and a verification follow-up preserve actual development history. A clean checkout reproduced all 600 certificates and deterministic counters.
 
 ## 1. Intended outcome
 

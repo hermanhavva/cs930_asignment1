@@ -44,6 +44,16 @@ caused a SyntaxError on the first build; it was corrected before producing the
 PDF. All four rendered PDF pages were visually inspected for clipping and
 layout. Personal review and actual video remain pending.
 
+## Clean-checkout verification
+
+A fresh local clone of commit `4862ba4` installed with `uv sync --locked`,
+passed all 38 tests and Ruff checks, and reran the frozen 600-trial campaign.
+All message pairs, complete digests, statuses, unique-sample/duplicate counts
+and stored-record counts exactly matched the original campaign. Timings were
+not compared for equality. These remain assistant-performed checks. Git had
+treated the generated PDF as text during whitespace review; PDF/PNG artifacts
+are now explicitly binary in `.gitattributes`.
+
 ## Student verification still required
 
 1. Derive the reversal identity using S and independently check one nontrivial
