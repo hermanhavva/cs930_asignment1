@@ -65,7 +65,7 @@ def test_encoding_and_zero_finalization():
     assert little[:3] == b"\x01\x00\x00"
     assert little[6:9] == b"\x00" * 3
     assert big == b"".join(little[i : i + 3][::-1] for i in range(0, 12, 3))
-    assert Champ(CHAMP512_PRIME).digest(BitMessage.from_bits("0")).__len__() == 64
+    assert len(Champ(CHAMP512_PRIME).digest(BitMessage.from_bits("0"))) == 64
     assert len(Champ(CHAMP1024_PRIME).digest(BitMessage.from_bits("0"))) == 128
     with pytest.raises(ValueError):
         Champ(101, "middle")

@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "config": {
+    "schema": 1,
+    "campaign": "pilot-v1",
+    "primes": [
+      101,
+      1009,
+      10007,
+      100003,
+      1000003,
+      10000019
+    ],
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "encoding": "little",
+    "max_samples": 100000,
+    "timeout_seconds": 5
+  },
+  "config_sha256": "9a08bb1a607aa5e912c77b665a1067447f045fa27d4cbafa8193a6820029109a",
+  "code_revision": "ab9867772eabefd20705ec69dc677abba1c23593",
+  "code_state": "M src/champ_experiment/__main__.py\n M tests/test_champ.py\n?? experiments/\n?? src/champ_experiment/experiments.py\n?? tests/test_experiments.py",
+  "working_tree_state": "M src/champ_experiment/__main__.py\n M tests/test_champ.py\n?? experiments/\n?? results/pilot-analysis/\n?? src/champ_experiment/experiments.py\n?? tests/test_experiments.py",
+  "command": [
+    "/Users/hermanhavva/Documents/Kse/PostQuantCrypto/cs930_asignment1/src/champ_experiment/__main__.py",
+    "benchmark",
+    "--config",
+    "experiments/pilot.json",
+    "--allow-dirty"
+  ],
+  "python": "3.13.7 (v3.13.7:bcee1c32211, Aug 14 2025, 19:10:51) [Clang 16.0.0 (clang-1600.0.26.6)]",
+  "platform": "macOS-15.8.3-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "processor": "arm",
+  "cpu_count": 12,
+  "dependencies": {
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.5",
+    "pytest": "9.2.0"
+  }
+}

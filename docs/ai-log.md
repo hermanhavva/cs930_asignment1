@@ -1,0 +1,51 @@
+# AI assistance and verification record
+
+## Attribution
+
+Assistant: Codex; underlying model/version is not exposed in the session.
+Date: 2026-12-18. Student verification and narration remain pending. No student
+checks, errors, elapsed study time or model details are invented here.
+
+## Stage 1: exact model and fixtures
+
+The assistant implemented Python field arithmetic, canonical bit messages,
+column-major entry inversion/encoding, dependency locking and deterministic
+tests. Assistant checks: 26 initial tests passed, including the paper's concrete
+144-bit fixture, published product and inverted entries, determinant/reversal
+identities at submitted primes, zero entries and partial bytes. Style checks
+found long lines and were corrected before committing.
+
+## Stage 2: attack and independent replay
+
+The assistant implemented projective labels, uniform distinct half-word
+sampling, budgets and a separate verifier. Tests expanded to 35, including
+p=3/p=13, scalar classes, deterministic seeded output and a chosen changed-bit
+negative case. The demo at p=101/seed=0 took 14 unique samples and produced
+32-bit messages with digest `6263373c`; independent replay passed.
+
+## Stage 3: experiments and provenance
+
+The assistant implemented raw JSONL, campaign manifests, resume checks,
+quantile summaries and plots. The first file-generation script omitted an
+`import json`; tests passed but the pilot config was missing, so collection
+failed. This was corrected before collecting the actual 60-trial pilot.
+Inspection also found that revision-only resume would reject a later docs-only
+commit while a dirty-state string could miss content edits. Resume now hashes
+source/tests/configuration/lock contents and retains the original revision.
+Both are actual assistant corrections, not student-discovered mistakes.
+
+## Student verification still required
+
+1. Derive the reversal identity using S and independently check one nontrivial
+   palindrome at p=101 (leading zeros must remain message bits).
+2. Replay the paper fixture, checking the two distinct messages, product,
+   entry inverses, column order and both endian encodings yourself.
+3. Explain why equal class labels imply commuting matrices and why swapping
+   distinct equal-length palindromes changes the message.
+
+The assistant authored the implementation and tests. A provisional estimate is
+100% AI-authored code/text in this repository at this stage, excluding cited
+third-party references and externally sourced fixture values. This estimates
+artifact authorship, not the student's understanding or total course effort.
+The student must review and replace/supplement this with an honest final
+contribution estimate and personally performed verification before submission.
