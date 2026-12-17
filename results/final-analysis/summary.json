@@ -1,0 +1,176 @@
+[
+  {
+    "prime": 101,
+    "trials": 100,
+    "outcomes": {
+      "complete": 100
+    },
+    "success_only_samples": {
+      "q25": 10.0,
+      "median": 13.5,
+      "q75": 18.0
+    },
+    "success_only_seconds": {
+      "q25": 0.00014755225856788456,
+      "median": 0.000180020957486704,
+      "q75": 0.00021811471378896385
+    },
+    "success_only_samples_over_sqrt_p": {
+      "q25": 0.9950371902099892,
+      "median": 1.3433002067834854,
+      "q75": 1.7910669423779806
+    },
+    "success_only_stored_records": {
+      "q25": 9.0,
+      "median": 12.5,
+      "q75": 17.0
+    },
+    "exhausted_samples": [],
+    "errors": []
+  },
+  {
+    "prime": 1009,
+    "trials": 100,
+    "outcomes": {
+      "complete": 100
+    },
+    "success_only_samples": {
+      "q25": 27.0,
+      "median": 39.0,
+      "q75": 53.25
+    },
+    "success_only_seconds": {
+      "q25": 0.00048415576748084277,
+      "median": 0.000651021022349596,
+      "q75": 0.0008657084836158901
+    },
+    "success_only_samples_over_sqrt_p": {
+      "q25": 0.8499985425277542,
+      "median": 1.2277756725400895,
+      "q75": 1.6763860144297373
+    },
+    "success_only_stored_records": {
+      "q25": 26.0,
+      "median": 38.0,
+      "q75": 52.25
+    },
+    "exhausted_samples": [],
+    "errors": []
+  },
+  {
+    "prime": 10007,
+    "trials": 100,
+    "outcomes": {
+      "complete": 100
+    },
+    "success_only_samples": {
+      "q25": 72.75,
+      "median": 113.5,
+      "q75": 166.25
+    },
+    "success_only_seconds": {
+      "q25": 0.0012951975222676992,
+      "median": 0.0019840835011564195,
+      "q75": 0.002839448250597343
+    },
+    "success_only_samples_over_sqrt_p": {
+      "q25": 0.7272455086001939,
+      "median": 1.1346029584346669,
+      "q75": 1.6619184303062848
+    },
+    "success_only_stored_records": {
+      "q25": 71.75,
+      "median": 112.5,
+      "q75": 165.25
+    },
+    "exhausted_samples": [],
+    "errors": []
+  },
+  {
+    "prime": 100003,
+    "trials": 100,
+    "outcomes": {
+      "complete": 100
+    },
+    "success_only_samples": {
+      "q25": 248.0,
+      "median": 389.0,
+      "q75": 525.5
+    },
+    "success_only_seconds": {
+      "q25": 0.004794385487912223,
+      "median": 0.007422458525979891,
+      "q75": 0.009997375513194129
+    },
+    "success_only_samples_over_sqrt_p": {
+      "q25": 0.7842330963135382,
+      "median": 1.2301075583305097,
+      "q75": 1.6617519843256625
+    },
+    "success_only_stored_records": {
+      "q25": 247.0,
+      "median": 388.0,
+      "q75": 524.5
+    },
+    "exhausted_samples": [],
+    "errors": []
+  },
+  {
+    "prime": 1000003,
+    "trials": 100,
+    "outcomes": {
+      "complete": 100
+    },
+    "success_only_samples": {
+      "q25": 540.0,
+      "median": 1095.5,
+      "q75": 1585.75
+    },
+    "success_only_seconds": {
+      "q25": 0.013024833722738549,
+      "median": 0.023518479516496882,
+      "q75": 0.0345724272337975
+    },
+    "success_only_samples_over_sqrt_p": {
+      "q25": 0.5399991900018224,
+      "median": 1.0954983567536973,
+      "q75": 1.5857476213803516
+    },
+    "success_only_stored_records": {
+      "q25": 539.0,
+      "median": 1094.5,
+      "q75": 1584.75
+    },
+    "exhausted_samples": [],
+    "errors": []
+  },
+  {
+    "prime": 10000019,
+    "trials": 100,
+    "outcomes": {
+      "complete": 100
+    },
+    "success_only_samples": {
+      "q25": 2543.5,
+      "median": 3754.5,
+      "q75": 5173.25
+    },
+    "success_only_seconds": {
+      "q25": 0.06319733275449835,
+      "median": 0.09488431250792928,
+      "q75": 0.13033789601468015
+    },
+    "success_only_samples_over_sqrt_p": {
+      "q25": 0.8043245587558594,
+      "median": 1.1872760195985352,
+      "q75": 1.6359237364197954
+    },
+    "success_only_stored_records": {
+      "q25": 2542.5,
+      "median": 3753.5,
+      "q75": 5172.25
+    },
+    "exhausted_samples": [],
+    "errors": []
+  }
+]

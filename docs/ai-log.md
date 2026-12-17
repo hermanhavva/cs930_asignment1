@@ -34,6 +34,16 @@ commit while a dirty-state string could miss content edits. Resume now hashes
 source/tests/configuration/lock contents and retains the original revision.
 Both are actual assistant corrections, not student-discovered mistakes.
 
+## Stage 4: final collection and materials
+
+The committed runner collected 600 final trials at six primes, 100 frozen new
+seeds each. All completed and independently replayed. The assistant prepared
+summary/IQR figures, reproduction commands, a four-page report draft and a
+recording outline. A backslash-escaping typo in the report-builder generation
+caused a SyntaxError on the first build; it was corrected before producing the
+PDF. All four rendered PDF pages were visually inspected for clipping and
+layout. Personal review and actual video remain pending.
+
 ## Student verification still required
 
 1. Derive the reversal identity using S and independently check one nontrivial

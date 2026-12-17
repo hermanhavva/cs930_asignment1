@@ -2,6 +2,16 @@
 
 Updated: 2026-12-18. Agreed direction: Task 1, experimental Profile A; CHAMP only; complete implementation by the assistant; English materials; approximately half a day. Implementation and local milestone commits were authorized on 2026-12-18. Work follows the stages below; no pushing or publication is authorized.
 
+## Implementation status
+
+Core implementation completed in the planned sequence on 2026-12-18. The 38
+correctness/integrity tests pass; all 600 final trials produced independently
+verified collisions. Raw data, certificates, figures, a four-page report draft
+and video outline are present. Report/AI declarations still require personal
+student review; actual narrated video is pending. No C differential check,
+full-size search, optional mitigation bonus or publication has been performed.
+The five local milestone commits preserve actual development history.
+
 ## 1. Intended outcome
 
 Implement CHAMP and the commuting-palindrome collision attack from Freeman Slaughter's *CHAMPing at the Bit*, reproduce collisions at reduced prime sizes, and explain the results with reproducible evidence.
@@ -87,7 +97,7 @@ Keep interfaces small: compute a matrix/digest, search for a collision, replay a
 
 Default to reference-compatible little-endian field encoding; support an explicit specification big-endian mode. Fix field width from the modulus bit length, round it up to bytes, and retain leading zero bytes. Both full-size profiles have their specified 16/32-byte field widths. Reduced-prime digests are educational encodings, not official CHAMP variants. Encoding choice must appear in every exported certificate.
 
-Proposed commands, to become executable during implementation:
+Implemented commands:
 
 ```sh
 uv sync --locked

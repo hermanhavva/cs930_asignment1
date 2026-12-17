@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "prime": 10007,
+  "encoding": "little",
+  "first": {
+    "hex": "70bff43a46ded890",
+    "bit_length": 60
+  },
+  "second": {
+    "hex": "91b7b625c2ffd0e0",
+    "bit_length": 60
+  },
+  "digest_hex": "6d1641066215dd23",
+  "class_label": [
+    1,
+    6285,
+    9807
+  ]
+}
