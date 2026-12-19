@@ -320,7 +320,7 @@ def plot_results(source: Path) -> Path:
                 ],
                 fmt="o-",
                 capsize=4,
-                label="Successful trials: median and IQR",
+                label="Median and middle 50% (100 trials)",
             )
             if name == "samples":
                 axis.plot(
@@ -329,25 +329,19 @@ def plot_results(source: Path) -> Path:
                     "--",
                     label="sqrt(p) reference (not a prediction)",
                 )
-            for row in valid:
-                axis.annotate(
-                    f"{row['outcomes'].get('complete', 0)}/{row['trials']}",
-                    (row["prime"], row[metric]["median"]),
-                    xytext=(4, 9),
-                    textcoords="offset points",
-                    fontsize=8,
-                )
             axis.set_xscale("log", base=2)
             axis.set_xticks(x, [rf"$2^{{{math.log2(prime):.2f}}}$" for prime in x])
             axis.set_yscale("log")
             axis.legend(fontsize=8)
-        outcomes = Counter()
-        for row in summary:
-            outcomes.update(row["outcomes"])
+        title = (
+            "Samples to first verified collision"
+            if name == "samples"
+            else "Time to first verified collision"
+        )
         axis.set(
             xlabel="Prime p (approximate powers of 2)",
             ylabel=ylabel,
-            title=f"{source.stem}: {dict(outcomes)}",
+            title=title,
         )
         axis.grid(alpha=0.2)
         figure.savefig(target / f"{name}.png", dpi=180)

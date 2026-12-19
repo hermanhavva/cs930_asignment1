@@ -40,6 +40,11 @@ styles.add(
         "CodeBlock", fontName="Courier", fontSize=7, leading=10, spaceAfter=8
     )
 )
+styles.add(
+    ParagraphStyle(
+        "MatrixBlock", fontName="Courier", fontSize=10, leading=14, spaceAfter=8
+    )
+)
 styles["Heading1"].fontSize = 20
 styles["Heading1"].leading = 24
 styles["Heading2"].fontSize = 12
@@ -50,7 +55,9 @@ styles["Heading2"].spaceAfter = 6
 
 def inline(text: str) -> str:
     text = escape(text)
-    return re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", text)
+    text = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", text)
+    text = re.sub(r"\^\{([^{}]+)\}", r"<super>\1</super>", text)
+    return re.sub(r"_\{([^{}]+)\}", r"<sub>\1</sub>", text)
 
 
 def build() -> None:
@@ -80,7 +87,12 @@ def build() -> None:
                 else:
                     block.append(value)
                 index += 1
-            story.append(Preformatted("\n".join(block), styles["CodeBlock"]))
+            style = (
+                "MatrixBlock"
+                if block and block[0].lstrip().startswith("[")
+                else "CodeBlock"
+            )
+            story.append(Preformatted("\n".join(block), styles[style]))
         elif line.startswith("| "):
             cells = []
             while index < len(lines) and lines[index].startswith("| "):
