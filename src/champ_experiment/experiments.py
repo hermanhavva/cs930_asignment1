@@ -311,6 +311,12 @@ def plot_results(source: Path) -> Path:
         if valid:
             x = [r["prime"] for r in valid]
             median = [r[metric]["median"] for r in valid]
+            trial_counts = {row["trials"] for row in valid}
+            trial_label = (
+                f"{next(iter(trial_counts))} trials per prime"
+                if len(trial_counts) == 1
+                else "trial counts vary by prime"
+            )
             axis.errorbar(
                 x,
                 median,
@@ -318,9 +324,9 @@ def plot_results(source: Path) -> Path:
                     [r[metric]["median"] - r[metric]["q25"] for r in valid],
                     [r[metric]["q75"] - r[metric]["median"] for r in valid],
                 ],
-                fmt="o-",
+                fmt="o-" if len(valid) > 2 else "o",
                 capsize=4,
-                label="Median and middle 50% (100 trials)",
+                label=f"Median and middle 50% ({trial_label})",
             )
             if name == "samples":
                 axis.plot(

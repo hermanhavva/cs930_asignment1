@@ -73,6 +73,8 @@ Collection used committed code at 9df9cc3dd9b7751e92c257b47b447beb85c55a04, Pyth
 
 Median samples divided by sqrt(p) range from 1.095 to 1.343. That pattern agrees with square-root growth over these six small primes. It does not measure the running time at submitted sizes. The dashed sqrt(p) line is a scale reference, not a fit to the data.
 
+We also ran a separate 10-seed pilot at p = 1,000,000,007 (~2^{29.90}) and p = 2,147,483,647 (~2^{31.00}), allowing 500,000 samples or 30 seconds per search. All 20 found verified collisions. Median sample counts were 46,344 and 37,101.5; median times were 1.464 and 1.737 seconds. The lower sample median at the larger prime is plausible variation with only ten runs, not evidence that larger primes are easier. These pilot runs are not pooled with the 100-seed results.
+
 <!-- pagebreak -->
 
 ## 6. Reproduction and limits
