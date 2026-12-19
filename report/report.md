@@ -1,8 +1,8 @@
 # Short collision searches against CHAMP
 
-CS930 Task 1, experimental Profile A | 18 December 2026
+Task 1, experimental Profile A | Herman Havva
 
-**Review draft. Student verification and narrated video are pending.**
+
 
 ## 1. Objective and threat model
 
@@ -49,16 +49,16 @@ Every candidate collision is replayed using a separate straightforward product l
 
 A pilot used ten seeds at each of six primes; all 60 trials succeeded. The largest-prime median time was 0.159 seconds, comfortably within the five-second trial budget. We then froze the same six primes and 100 new seeds (1000-1099) per prime, before final collection. Budgets were 100,000 unique samples and five seconds, checked between draws. Runtime includes independent verification but excludes certificate/file writes and plotting.
 
-All 600 final trials succeeded: no exhausted or error outcomes. Each certificate was independently replayed when created. The table contains medians; plots show interquartile ranges. The summary file also retains success-only quantiles and exhausted/error counts so censored trials would remain visible. The 100-trial design is our choice; this unkeyed collision experiment has no random keys.
+All 600 final trials succeeded: no exhausted or error outcomes. Each certificate was independently replayed when created. The table gives exact primes with approximate base-2 sizes; both plots use those base-2 sizes on the horizontal axis and show interquartile ranges. The summary file also retains success-only quantiles and exhausted/error counts so censored trials would remain visible. The 100-trial design is our choice; this unkeyed collision experiment has no random keys.
 
-| Prime p | Median samples | Median time (ms) | Samples / sqrt(p) |
+| Prime p (approx. power of 2) | Median samples | Median time (ms) | Samples / sqrt(p) |
 | --- | --- | --- | --- |
-| 101 | 13.5 | 0.180 | 1.343 |
-| 1,009 | 39.0 | 0.651 | 1.228 |
-| 10,007 | 113.5 | 1.984 | 1.135 |
-| 100,003 | 389.0 | 7.422 | 1.230 |
-| 1,000,003 | 1,095.5 | 23.518 | 1.095 |
-| 10,000,019 | 3,754.5 | 94.884 | 1.187 |
+| 101 (~2^6.66) | 13.5 | 0.180 | 1.343 |
+| 1,009 (~2^9.98) | 39.0 | 0.651 | 1.228 |
+| 10,007 (~2^13.29) | 113.5 | 1.984 | 1.135 |
+| 100,003 (~2^16.61) | 389.0 | 7.422 | 1.230 |
+| 1,000,003 (~2^19.93) | 1,095.5 | 23.518 | 1.095 |
+| 10,000,019 (~2^23.25) | 3,754.5 | 94.884 | 1.187 |
 
 
 ![Runtime: median and interquartile range, annotations show successes / trials.](../results/final-analysis/runtime.png)

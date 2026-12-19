@@ -92,7 +92,7 @@ def build() -> None:
                         ]
                     )
                 index += 1
-            table = Table(cells, colWidths=[105, 100, 110, 165], hAlign="LEFT")
+            table = Table(cells, colWidths=[150, 90, 110, 130], hAlign="LEFT")
             table.setStyle(
                 TableStyle(
                     [

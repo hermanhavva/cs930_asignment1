@@ -337,14 +337,15 @@ def plot_results(source: Path) -> Path:
                     textcoords="offset points",
                     fontsize=8,
                 )
-            axis.set_xscale("log")
+            axis.set_xscale("log", base=2)
+            axis.set_xticks(x, [rf"$2^{{{math.log2(prime):.2f}}}$" for prime in x])
             axis.set_yscale("log")
             axis.legend(fontsize=8)
         outcomes = Counter()
         for row in summary:
             outcomes.update(row["outcomes"])
         axis.set(
-            xlabel="Prime p (log scale)",
+            xlabel="Prime p (approximate powers of 2)",
             ylabel=ylabel,
             title=f"{source.stem}: {dict(outcomes)}",
         )
