@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CHAMP Section 4: why the palindrome collision works</title>
+  <style>
+    :root { color-scheme: light; --ink:#17212b; --muted:#52616e; --line:#d9e2e8; --paper:#f5f7f7; --card:#fff; --blue:#135e85; --teal:#087d70; --orange:#ad5d16; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+    main { width:min(1080px,calc(100% - 32px)); margin:0 auto; padding:36px 0 70px; }
+    h1 { margin:0 0 8px; font-size:clamp(29px,4vw,43px); line-height:1.15; letter-spacing:-.035em; }
+    h2 { font-size:23px; letter-spacing:-.02em; margin:0 0 13px; }
+    h3 { margin:0 0 8px; font-size:17px; }
+    p { margin:0 0 12px; }
+    .eyebrow { color:var(--blue); font-size:12px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; }
+    .lead { max-width:740px; color:var(--muted); font-size:18px; }
+    .flow { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px; margin:27px 0 30px; }
+    .step { position:relative; padding:14px 13px; border:1px solid var(--line); border-top:4px solid var(--blue); border-radius:12px; background:var(--card); min-height:112px; }
+    .step:not(:last-child)::after { content:"→"; position:absolute; right:-15px; top:39px; z-index:2; color:var(--blue); font-weight:800; font-size:21px; }
+    .step b { display:block; font-size:14px; }
+    .step small { display:block; margin-top:6px; color:var(--muted); font-size:12px; line-height:1.35; }
+    .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+    section { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:22px; margin-bottom:16px; box-shadow:0 4px 14px #17212b08; }
+    section.full { grid-column:1/-1; }
+    .tag { display:inline-block; margin-bottom:9px; padding:3px 8px; border-radius:5px; background:#e8f2f7; color:var(--blue); font-size:12px; font-weight:750; }
+    .math { overflow-x:auto; margin:12px 0; padding:12px 14px; border-radius:8px; background:#f1f5f7; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; white-space:nowrap; font-size:15px; }
+    .matrix { display:inline-grid; grid-template-columns:auto auto; column-gap:18px; row-gap:1px; vertical-align:middle; position:relative; padding:2px 11px; font:17px/1.35 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; text-align:right; }
+    .matrix::before,.matrix::after { position:absolute; top:0; bottom:0; font-size:38px; line-height:1.25; font-weight:300; }
+    .matrix::before { content:"["; left:0; }.matrix::after { content:"]"; right:0; }
+    .row { display:flex; flex-wrap:wrap; align-items:center; gap:12px 18px; margin:12px 0; }
+    .row .operator { font-size:22px; color:var(--muted); }
+    .note { border-left:4px solid var(--teal); background:#edf7f4; padding:10px 13px; border-radius:0 8px 8px 0; margin-top:12px; }
+    .orange { border-left-color:var(--orange); background:#fff5ea; }
+    code { background:#eef3f5; padding:2px 4px; border-radius:4px; overflow-wrap:anywhere; }
+    .bits { font:15px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
+    .bits strong { color:var(--blue); }.bits em { color:var(--teal); font-style:normal; font-weight:700; }
+    .outcome { border:1px solid #b6d9d1; background:#f1faf7; border-radius:10px; padding:14px; margin-top:13px; }
+    .muted { color:var(--muted); }
+    footer { margin-top:20px; color:var(--muted); font-size:13px; }
+    @media(max-width:780px) { .flow { grid-template-columns:1fr; } .step { min-height:0; } .step:not(:last-child)::after { right:auto; left:50%; top:auto; bottom:-23px; transform:rotate(90deg); } .grid { grid-template-columns:1fr; } section.full { grid-column:auto; } }
+    @media print { body { background:white; } main { width:100%; padding:0; } section,.step { break-inside:avoid; box-shadow:none; } }
+  </style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">Show me · CHAMP report, Section 4</div>
+  <h1>How the palindrome collision works</h1>
+  <p class="lead">The attack turns a long bit-string search into a search for two palindrome matrices that commute. This page follows one complete example modulo the small prime <b>13</b>.</p>
+
+  <div class="flow" aria-label="Attack logic">
+    <div class="step"><b>1 · Bits become matrices</b><small>0 selects A; 1 selects B. Multiply in bit order, modulo p.</small></div>
+    <div class="step"><b>2 · Reverse the bits</b><small>The map ρ reverses matrix multiplication.</small></div>
+    <div class="step"><b>3 · Use palindromes</b><small>A palindrome equals its reverse, so its matrix obeys one extra equation.</small></div>
+    <div class="step"><b>4 · Match a label</b><small>Equal labels give commuting palindrome matrices.</small></div>
+    <div class="step"><b>5 · Swap their order</b><small>PQ and QP are different bit strings with the same matrix and digest.</small></div>
+  </div>
+
+  <div class="grid">
+    <section>
+      <span class="tag">1 · Generator matrices</span>
+      <h2>Where do A and B come from?</h2>
+      <p>CHAMP's specification fixes these two matrices. The attack does not derive or choose them. It uses their particular entries to derive the reversal matrix S below.</p>
+      <div class="row">
+        <span>A = <span class="matrix"><span>−2</span><span>1</span><span>4</span><span>−3</span></span></span>
+        <span>B = <span class="matrix"><span>−5</span><span>2</span><span>−6</span><span>2</span></span></span>
+      </div>
+      <p>A zero bit means multiply by A; a one bit means multiply by B. Start with the identity matrix I. Thus <b>M(01) = IAB = AB</b>. Both generators have determinant 2.</p>
+    </section>
+
+    <section>
+      <span class="tag">1 · Arithmetic</span>
+      <h2>How does multiplication mod p work?</h2>
+      <p>Use ordinary row-by-column multiplication, then reduce each of the four answers modulo p.</p>
+      <div class="math">[a b; c d] [e f; g h] = [ae+bg &nbsp; af+bh; ce+dg &nbsp; cf+dh] (mod p)</div>
+      <p>For example, the top-left entry of AB is (−2)(−5) + (1)(−6) = 4. The top-right is (−2)(2) + (1)(2) = −2, which is <b>11 mod 13</b>.</p>
+      <div class="row"><span>AB mod 13 = <span class="matrix"><span>4</span><span>11</span><span>11</span><span>2</span></span></span></div>
+      <div class="note">Reducing after every operation or after the whole matrix multiplication gives the same result.</div>
+    </section>
+
+    <section>
+      <span class="tag">2 · Deriving S</span>
+      <h2>Why this reversal matrix?</h2>
+      <p>Look for a symmetric S = [u v; v w] that satisfies <b>SA = A<sup>T</sup>S</b> and <b>SB = B<sup>T</sup>S</b>. These two requirements make the same reversal rule work for both bit values.</p>
+      <div class="math">u − v − 4w = 0<br>2u + 7v + 6w = 0</div>
+      <p>Choosing w = 9 gives v = −14 and u = 22:</p>
+      <div class="row"><span>S = <span class="matrix"><span>22</span><span>−14</span><span>−14</span><span>9</span></span></span><span>det(S) = 22·9 − (−14)<sup>2</sup> = 2</span></div>
+      <p>Since 2 has an inverse modulo every odd prime here, S is invertible.</p>
+    </section>
+
+    <section>
+      <span class="tag">2 → 3 · Reversal</span>
+      <h2>What are ρ and X?</h2>
+      <p><b>X = M(w)</b> means the matrix obtained from a bit string w. <b>X<sup>T</sup></b> is its transpose. The symbol ρ (“rho”) names an operation on a matrix:</p>
+      <div class="math">ρ(X) = S<sup>−1</sup> X<sup>T</sup> S</div>
+      <p>It fixes A and B, but flips the order of a product: <b>ρ(XY) = ρ(Y)ρ(X)</b>. So <b>ρ(M(w)) = M(reverse(w))</b>.</p>
+      <div class="note">If w is a palindrome, reverse(w) = w. Therefore ρ(X) = X, or equivalently <b>SX = X<sup>T</sup>S</b>. This does <em>not</em> mean X itself is symmetric.</div>
+    </section>
+
+    <section>
+      <span class="tag">3 → 4 · The label</span>
+      <h2>Why does a palindrome help?</h2>
+      <p>For X = [a b; c d], the equation SX = X<sup>T</sup>S reduces to:</p>
+      <div class="math">14(a − d) + 22b − 9c = 0 (mod p)</div>
+      <p>It restricts the triple <b>(a − d, 2b, 2c)</b> to two independent coordinates. Keep its direction by dividing by the first nonzero entry modulo p; use a special label for the zero triple. There are at most <b>p + 2</b> labels.</p>
+      <p>Two matrices with the same label have proportional traceless parts. Each can be written as a scalar identity matrix plus a multiple of one shared traceless matrix. They therefore <b>commute</b>.</p>
+    </section>
+
+    <section>
+      <span class="tag">4 → 5 · Worked collision, p = 13</span>
+      <h2>Two different palindromes</h2>
+      <p>Take five-bit halves u = <code>00011</code> and v = <code>01000</code>, then append each half's reverse:</p>
+      <p class="bits">P = <strong>00011</strong><em>11000</em> &nbsp; Q = <strong>01000</strong><em>00010</em></p>
+      <div class="row">
+        <span>M(P) = <span class="matrix"><span>2</span><span>6</span><span>1</span><span>8</span></span></span>
+        <span>M(Q) = <span class="matrix"><span>8</span><span>7</span><span>12</span><span>2</span></span></span>
+      </div>
+      <p>Both have normalized label <b>(1, 11, 4)</b>. Direct multiplication confirms the reason the swap works:</p>
+      <div class="math">M(P)M(Q) = M(Q)M(P) = [10 0; 0 10] (mod 13)</div>
+    </section>
+
+    <section class="full">
+      <span class="tag">The collision</span>
+      <h2>Different messages, same complete digest</h2>
+      <p><code>PQ = 00011110000100000010</code> and <code>QP = 01000000100001111000</code>. They differ in their first ten bits, yet both produce the matrix 10I modulo 13. In this reduced-prime encoding, the inverse of 10 is 4, so both complete digests are <code>04 00 00 04</code>.</p>
+      <div class="outcome"><b>What the search does:</b> draw distinct random half-words, turn them into palindromes, and store one per label. The first repeated label gives a candidate pair. A separate verifier recomputes both full products and digests. The number of labels is about p, so the expected sample count grows on the order of √p; evaluating each palindrome also costs work proportional to its bit length.</div>
+      <p class="muted" style="margin-top:12px">This p = 13 example explains the algebra. The report's measured experiments use larger reduced primes; it does not claim a practical collision search at CHAMP's submitted prime sizes.</p>
+    </section>
+  </div>
+  <footer>Source: CHAMP experimental report, Section 4. All arithmetic in the worked example is modulo 13.</footer>
+</main>
+</body>
+</html>

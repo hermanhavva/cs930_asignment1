@@ -69,3 +69,14 @@ third-party references and externally sourced fixture values. This estimates
 artifact authorship, not the student's understanding or total course effort.
 The student must review and replace/supplement this with an honest final
 contribution estimate and personally performed verification before submission.
+
+## Follow-up test review
+
+At the student's request, the suite expanded from 38 to 54 tests, covering
+exhaustive small fields, independent replay, CLI failures, interruption/error
+records, changed-code rejection, duplicate sampling and mid-search timeout.
+All additions are assistant-authored. No upstream C differential check was
+performed. Code comments contain technical explanations and source attribution,
+without AI labels. Required authorship declarations remain in this log/report.
+Changes are committed on `feature/champ-validation`; prior main history is
+preserved. Original campaign records remain unchanged.

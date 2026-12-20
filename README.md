@@ -16,9 +16,10 @@ uv run ruff check .
 uv run ruff format --check .
 ```
 
-There are 38 deterministic tests, including the published 144-bit collision,
+There are 54 deterministic tests, including the published 144-bit collision,
 algebraic identities at submitted primes, encoding and malformed inputs,
-seeded search, negative certificates and campaign integrity. No timing
+seeded search, exhaustive small-field classes, verifier independence, CLI
+failures, negative certificates, interruption/resume and campaign integrity. No timing
 assertions or numeric coverage threshold are imposed.
 
 ## Find and replay a collision
@@ -50,7 +51,9 @@ uv run python -m champ_experiment benchmark --config experiments/final.json --ou
 uv run python -m champ_experiment plot --input results/reproduction.jsonl
 ```
 
-The default output is `results/final.jsonl`. Reusing an output resumes it
+The archived final campaign used the original collection-time source and
+38-test suite. Tests contribute to the provenance hash, so the expanded suite
+requires a fresh output for collection. The default output is `results/final.jsonl`. Reusing an output resumes it
 without duplicating finished trials. Source/configuration and environment must
 match the manifest. A docs-only commit may follow collection. One process may
 write each output; incomplete malformed JSONL lines require inspection.
@@ -58,7 +61,8 @@ write each output; incomplete malformed JSONL lines require inspection.
 [Campaign design](experiments/README.md) records the pilot and frozen seeds.
 [Raw final data](results/final.jsonl), [manifest](results/final.manifest.json),
 [summary](results/final-analysis/summary.json) and per-trial certificates are
-versioned. Figures show median/IQR and all success/trial counts. Budgets and
+versioned. The report figures show median/IQR for the six original primes and
+the two larger pilot primes, with their separate trial counts. Budgets and
 error/exhaustion outcomes are retained. Expected sample counts and messages
 are reproducible; timings vary by machine. Mathematical guarantees and measured
 reduced-prime scaling are separate evidence.
@@ -77,25 +81,27 @@ Use four spaces, Ruff formatting, snake_case functions and type annotations
 for module interfaces. Keep mathematical computation separate from filesystem
 orchestration; prefer plain functions and immutable records over speculative
 frameworks. Tests should cover a mathematical invariant or observable failure.
-Commit subjects use `feat:`, `fix:` or `docs:` plus a clear imperative summary.
+Work on a non-main branch. Commit subjects use `feat:`, `fix:`, `test:` or
+`docs:` plus a clear imperative summary.
 PRs should describe the change, source attribution and validation commands;
 include figure comparisons when changing analysis.
 
-## Report and remaining student work
+## Status and remaining submission work
 
-The four-page [report draft](report/report.pdf) has [editable source](report/report.md).
+Task 1's implementation, tests, experiments, and four-page [report](report/report.pdf)
+are complete. The report has [editable source](report/report.md).
 Rebuild it without changing the experiment environment:
 
 ```sh
-uv run --no-project --with reportlab==4.4.9 python report/build_report.py
+uv run --with reportlab==4.4.9 python report/build_report.py
 ```
 
-The source uses a small Markdown subset handled by the builder. The report
-and [AI log](docs/ai-log.md) explicitly mark personal verification as pending.
-Complete those checks, update the authorship declaration honestly, and record
-your own 3-5-minute narration using the [video outline](report/video-outline.md).
-The outline is not a video. Before submission choose an archive or an exact
-public commit; no pushing or publication has been performed.
+The source uses a small Markdown subset handled by the builder. Personal
+verification commands and the AI declaration are recorded in the report.
+The remaining required deliverable is your 3-5-minute narrated defense video;
+use the [video outline](report/video-outline.md). The outline is not a recording.
+For submission, use an archive or cite the exact commit containing the final
+report. The defense recording remains a separate deliverable.
 
 See [the plan](docs/PLAN.md), [ADRs](docs/adr/) and
 [source provenance](docs/references/README.md) for scope and limitations.

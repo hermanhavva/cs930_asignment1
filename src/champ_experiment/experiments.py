@@ -311,6 +311,12 @@ def plot_results(source: Path) -> Path:
         if valid:
             x = [r["prime"] for r in valid]
             median = [r[metric]["median"] for r in valid]
+            trial_counts = {row["trials"] for row in valid}
+            trial_label = (
+                f"{next(iter(trial_counts))} trials per prime"
+                if len(trial_counts) == 1
+                else "trial counts vary by prime"
+            )
             axis.errorbar(
                 x,
                 median,
@@ -318,9 +324,9 @@ def plot_results(source: Path) -> Path:
                     [r[metric]["median"] - r[metric]["q25"] for r in valid],
                     [r[metric]["q75"] - r[metric]["median"] for r in valid],
                 ],
-                fmt="o-",
+                fmt="o-" if len(valid) > 2 else "o",
                 capsize=4,
-                label="Successful trials: median and IQR",
+                label=f"Median and middle 50% ({trial_label})",
             )
             if name == "samples":
                 axis.plot(
@@ -329,24 +335,19 @@ def plot_results(source: Path) -> Path:
                     "--",
                     label="sqrt(p) reference (not a prediction)",
                 )
-            for row in valid:
-                axis.annotate(
-                    f"{row['outcomes'].get('complete', 0)}/{row['trials']}",
-                    (row["prime"], row[metric]["median"]),
-                    xytext=(4, 9),
-                    textcoords="offset points",
-                    fontsize=8,
-                )
-            axis.set_xscale("log")
+            axis.set_xscale("log", base=2)
+            axis.set_xticks(x, [rf"$2^{{{math.log2(prime):.2f}}}$" for prime in x])
             axis.set_yscale("log")
             axis.legend(fontsize=8)
-        outcomes = Counter()
-        for row in summary:
-            outcomes.update(row["outcomes"])
+        title = (
+            "Samples to first verified collision"
+            if name == "samples"
+            else "Time to first verified collision"
+        )
         axis.set(
-            xlabel="Prime p (log scale)",
+            xlabel="Prime p (approximate powers of 2)",
             ylabel=ylabel,
-            title=f"{source.stem}: {dict(outcomes)}",
+            title=title,
         )
         axis.grid(alpha=0.2)
         figure.savefig(target / f"{name}.png", dpi=180)

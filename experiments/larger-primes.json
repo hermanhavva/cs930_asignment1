@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "campaign": "larger-primes-v1",
+  "primes": [1000000007, 2147483647],
+  "seeds": [2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009],
+  "encoding": "little",
+  "max_samples": 500000,
+  "timeout_seconds": 30
+}

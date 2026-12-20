@@ -70,3 +70,64 @@ def test_config_and_exhaustion_summary(tmp_path):
     assert summary["outcomes"] == {"exhausted": 1}
     assert summary["success_only_samples"] is None
     assert summary["exhausted_samples"] == [1]
+
+
+def test_interrupted_campaign_resumes_only_missing_trials(tmp_path, monkeypatch):
+    import champ_experiment.experiments as experiments
+
+    source = config(tmp_path)
+    output = tmp_path / "trials.jsonl"
+    original = experiments.search
+    calls = []
+
+    def interrupt(model, **options):
+        calls.append(options["seed"])
+        if len(calls) == 2:
+            raise KeyboardInterrupt
+        return original(model, **options)
+
+    monkeypatch.setattr(experiments, "search", interrupt)
+    with pytest.raises(KeyboardInterrupt):
+        run_campaign(source, output, allow_dirty=True)
+    first_line = output.read_bytes()
+    assert [row["seed"] for row in read_records(output)] == [1]
+    monkeypatch.setattr(experiments, "search", original)
+    assert run_campaign(source, output, allow_dirty=True)["records"] == 2
+    assert output.read_bytes().startswith(first_line)
+    assert [row["seed"] for row in read_records(output)] == [1, 2]
+
+
+def test_error_trials_are_preserved_without_silent_retry(tmp_path, monkeypatch):
+    import champ_experiment.experiments as experiments
+
+    def broken(*args, **kwargs):
+        raise RuntimeError("controlled failure")
+
+    monkeypatch.setattr(experiments, "search", broken)
+    source = config(tmp_path)
+    output = tmp_path / "trials.jsonl"
+    assert run_campaign(source, output, allow_dirty=True)["outcomes"] == {"error": 2}
+    before = output.read_bytes()
+    assert "controlled failure" in read_records(output)[0]["error"]
+    run_campaign(source, output, allow_dirty=True)
+    assert output.read_bytes() == before
+
+
+def test_resume_rejects_changed_code_and_tampered_certificate(tmp_path, monkeypatch):
+    import champ_experiment.experiments as experiments
+
+    source = config(tmp_path)
+    output = tmp_path / "trials.jsonl"
+    run_campaign(source, output, allow_dirty=True)
+    original_hash = experiments._code_hash
+    monkeypatch.setattr(experiments, "_code_hash", lambda: "changed")
+    with pytest.raises(ValueError, match="code changed"):
+        run_campaign(source, output, allow_dirty=True)
+    monkeypatch.setattr(experiments, "_code_hash", original_hash)
+    first = read_records(output)[0]
+    certificate = output.parent / first["certificate"]
+    data = json.loads(certificate.read_text())
+    data["digest_hex"] = "00"
+    certificate.write_text(json.dumps(data))
+    with pytest.raises(ValueError, match="digest"):
+        run_campaign(source, output, allow_dirty=True)

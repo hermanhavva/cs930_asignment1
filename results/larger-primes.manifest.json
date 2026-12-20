@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "created_utc": "2026-12-19T19:23:46.129913+00:00",
+  "code_sha256": "68554ea0889de33989b1e42c8a608b8527336160643441b970d05fc0d8e1cfe8",
+  "config": {
+    "schema": 1,
+    "campaign": "larger-primes-v1",
+    "primes": [
+      1000000007,
+      2147483647
+    ],
+    "seeds": [
+      2000,
+      2001,
+      2002,
+      2003,
+      2004,
+      2005,
+      2006,
+      2007,
+      2008,
+      2009
+    ],
+    "encoding": "little",
+    "max_samples": 500000,
+    "timeout_seconds": 30
+  },
+  "config_sha256": "3f7fb8b602bdd37abdedb7cca32e4e3bd13f7e279585987cca276975565610a5",
+  "code_revision": "b02a45497b6f27fe553307db9f8984cb1a79ee79",
+  "code_state": "",
+  "working_tree_state": "",
+  "command": [
+    "/Users/hermanhavva/Documents/Kse/PostQuantCrypto/cs930_asignment1/src/champ_experiment/__main__.py",
+    "benchmark",
+    "--config",
+    "experiments/larger-primes.json",
+    "--output",
+    "results/larger-primes.jsonl"
+  ],
+  "python": "3.13.7 (v3.13.7:bcee1c32211, Aug 14 2025, 19:10:51) [Clang 16.0.0 (clang-1600.0.26.6)]",
+  "platform": "macOS-15.8.3-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "processor": "arm",
+  "cpu_count": 12,
+  "dependencies": {
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.5",
+    "pytest": "9.2.0"
+  }
+}
