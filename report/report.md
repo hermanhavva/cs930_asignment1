@@ -47,7 +47,7 @@ The paper's bound [2, Proposition 3] gives an expected O(sqrt(p)) distinct sampl
 
 Every candidate collision is replayed using a separate straightforward product loop and Fermat field inversion. Replay compares both original products and complete serialized digests. Labels are explanatory metadata, never proof accepted by the verifier.
 
-![Unique palindrome samples until the first verified collision. Points show medians; bars show the middle 50% of 100 trials at each prime.](../results/final-analysis/samples.png)
+![Unique palindrome samples until the first verified collision. Blue: six original primes, 100 trials each. Orange: two larger primes, 10 trials each. Points are medians; bars span the middle 50%.](../results/report-analysis/samples.png)
 
 <!-- pagebreak -->
 
@@ -55,7 +55,7 @@ Every candidate collision is replayed using a separate straightforward product l
 
 A pilot used ten seeds at each of six primes; all 60 searches found a collision. The largest-prime median time was 0.159 seconds. We then fixed the same six primes and 100 new seeds (1000-1099) per prime for final collection. Each search stopped at 100,000 unique samples or five seconds, with limits checked between draws. Runtime includes independent verification but excludes certificate/file writes and plotting.
 
-Each of the 600 bounded searches found one verified collision before reaching either limit; none ended in an exhausted or error state. This completion count is a check on the chosen limits, not a success rate for arbitrary messages or full-size CHAMP. The table lists exact primes and approximate base-2 sizes. Each plotted point is the median of 100 seeded runs; bars span the middle 50%. The summary also records exhausted and error outcomes, if any. The algorithm has no secret keys; seeds only control sampling.
+Each of the 600 bounded searches found one verified collision before reaching either limit; none ended in an exhausted or error state. This completion count is a check on the chosen limits, not a success rate for arbitrary messages or full-size CHAMP. The table lists the six original primes with their approximate base-2 sizes. In both figures, blue points summarize 100 trials per original prime; orange points summarize ten trials per larger pilot prime. All points show medians and middle-50% bars. The algorithm has no secret keys; seeds only control sampling.
 
 | Prime p (approx. power of 2) | Median samples | Median time (ms) | Samples / sqrt(p) |
 | --- | --- | --- | --- |
@@ -67,13 +67,13 @@ Each of the 600 bounded searches found one verified collision before reaching ei
 | 10,000,019 (~2^{23.25}) | 3,754.5 | 94.884 | 1.187 |
 
 
-![Time to first verified collision, including replay. Points show medians; bars show the middle 50% of 100 trials at each prime.](../results/final-analysis/runtime.png)
+![Time to first verified collision, including replay. Blue: six original primes, 100 trials each. Orange: two larger primes, 10 trials each. Points are medians; bars span the middle 50%.](../results/report-analysis/runtime.png)
 
 Collection used committed code at 9df9cc3dd9b7751e92c257b47b447beb85c55a04, Python 3.13.7, macOS 15.8.3 arm64, and 12 logical CPUs; the search itself is sequential. The manifest records dependencies, configuration/content hashes, command and clean code/tree state. Raw JSONL and 600 certificates are retained. Seeds reproduce messages and counters; wall-clock times vary.
 
 Median samples divided by sqrt(p) range from 1.095 to 1.343. That pattern agrees with square-root growth over these six small primes. It does not measure the running time at submitted sizes. The dashed sqrt(p) line is a scale reference, not a fit to the data.
 
-We also ran a separate 10-seed pilot at p = 1,000,000,007 (~2^{29.90}) and p = 2,147,483,647 (~2^{31.00}), allowing 500,000 samples or 30 seconds per search. All 20 found verified collisions. Median sample counts were 46,344 and 37,101.5; median times were 1.464 and 1.737 seconds. The lower sample median at the larger prime is plausible variation with only ten runs, not evidence that larger primes are easier. These pilot runs are not pooled with the 100-seed results.
+We also ran a separate 10-seed pilot at p = 1,000,000,007 (~2^{29.90}) and p = 2,147,483,647 (~2^{31.00}), allowing 500,000 samples or 30 seconds per search. Its orange points appear in both figures. All 20 searches found verified collisions. Median sample counts were 46,344 and 37,101.5; median times were 1.464 and 1.737 seconds. The lower sample median at the larger prime is plausible variation with only ten runs, not evidence that larger primes are easier. These pilot runs are not pooled with the 100-seed results.
 
 <!-- pagebreak -->
 
@@ -88,7 +88,10 @@ uv run python -m champ_experiment demo
 uv run python -m champ_experiment verify results/certificates/example.json
 uv run python -m champ_experiment benchmark --config experiments/final.json --output results/reproduction.jsonl
 uv run python -m champ_experiment plot --input results/reproduction.jsonl
+uv run python report/plot_report.py
 ```
+
+The last command redraws the report's two-series figures from both archived JSONL files.
 
 Use a fresh output for new timing measurements. On resume, the runner rejects changed source or configuration and duplicate trials. It records budget and error outcomes and keeps partial output. Run one writer per campaign. Prime validation uses deterministic 64-bit Miller-Rabin, accepts the two submitted primes explicitly and rejects arbitrary larger parameters.
 

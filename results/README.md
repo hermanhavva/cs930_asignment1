@@ -23,10 +23,18 @@ Regenerate its summary and figures from the repository root:
 uv run python -m champ_experiment plot --input results/larger-primes.jsonl
 ```
 
+`report-analysis/` overlays the two campaigns for the PDF without combining
+their trial summaries. Blue points use 100 trials per prime; orange points use
+ten. Rebuild those figures from both raw JSONL files with:
+
+```sh
+uv run python report/plot_report.py
+```
+
 Each successful trial references its certificate in the adjacent campaign
 certificate directory. `certificates/example.json` is the p=101 seed=0 demo.
-The `*-analysis/` directories contain deterministic summary values and two
-figures generated from raw data; elapsed-time measurements themselves vary.
+The campaign `*-analysis/` directories contain deterministic summary values and
+two figures generated from raw data; elapsed-time measurements themselves vary.
 To re-render figures, run `uv run python -m champ_experiment plot --input
 results/final.jsonl` from the repository root.
 

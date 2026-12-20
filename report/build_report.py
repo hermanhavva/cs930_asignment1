@@ -120,7 +120,7 @@ def build() -> None:
             continue
         elif line.startswith("!["):
             image_path = line.split("](", 1)[1].rstrip(")")
-            story.append(Image(str(ROOT / image_path), width=370, height=222))
+            story.append(Image(str(ROOT / image_path), width=425, height=241))
             caption = line[2:].split("]", 1)[0]
             story.append(Paragraph(inline(caption), styles["Body"]))
         else:

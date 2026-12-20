@@ -61,7 +61,8 @@ write each output; incomplete malformed JSONL lines require inspection.
 [Campaign design](experiments/README.md) records the pilot and frozen seeds.
 [Raw final data](results/final.jsonl), [manifest](results/final.manifest.json),
 [summary](results/final-analysis/summary.json) and per-trial certificates are
-versioned. Figures show median/IQR and all success/trial counts. Budgets and
+versioned. The report figures show median/IQR for the six original primes and
+the two larger pilot primes, with their separate trial counts. Budgets and
 error/exhaustion outcomes are retained. Expected sample counts and messages
 are reproducible; timings vary by machine. Mathematical guarantees and measured
 reduced-prime scaling are separate evidence.
