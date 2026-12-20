@@ -1,6 +1,9 @@
 # Short collision searches against CHAMP hash
 
 Task 1, experimental Profile A | Herman Havva
+
+Video defence: [https://youtu.be/chMI-CaZAho](https://youtu.be/chMI-CaZAho)
+
 ## 1. Objective and threat model
 
 We implement CHAMP and reproduce Freeman Slaughter's commuting-palindrome attack [2]. The attacker knows two public generators and the field prime. The goal is to produce distinct equal-length messages whose complete digests match. Our original searches use reduced primes. They do not establish a practical search at the submitted parameters.

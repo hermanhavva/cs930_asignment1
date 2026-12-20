@@ -69,6 +69,11 @@ styles["Heading2"].spaceAfter = 5
 
 def inline(text: str) -> str:
     text = escape(text)
+    text = re.sub(
+        r"\[([^\]]+)\]\((https?://[^\s)]+)\)",
+        r'<link href="\2" color="#2962a3"><u>\1</u></link>',
+        text,
+    )
     text = text.replace("ρ", '<font face="MathGreek">ρ</font>')
     text = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", text)
     text = re.sub(r"`([^`]+)`", r'<font face="Courier" size="8">\1</font>', text)
