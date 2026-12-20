@@ -86,21 +86,22 @@ Work on a non-main branch. Commit subjects use `feat:`, `fix:`, `test:` or
 PRs should describe the change, source attribution and validation commands;
 include figure comparisons when changing analysis.
 
-## Report and remaining student work
+## Status and remaining submission work
 
-The four-page [report draft](report/report.pdf) has [editable source](report/report.md).
+Task 1's implementation, tests, experiments, and four-page [report](report/report.pdf)
+are complete. The report has [editable source](report/report.md).
 Rebuild it without changing the experiment environment:
 
 ```sh
-uv run --no-project --with reportlab==4.4.9 python report/build_report.py
+uv run --with reportlab==4.4.9 python report/build_report.py
 ```
 
-The source uses a small Markdown subset handled by the builder. The report
-and [AI log](docs/ai-log.md) explicitly mark personal verification as pending.
-Complete those checks, update the authorship declaration honestly, and record
-your own 3-5-minute narration using the [video outline](report/video-outline.md).
-The outline is not a video. Before submission choose an archive or an exact
-public commit; no pushing or publication has been performed.
+The source uses a small Markdown subset handled by the builder. Personal
+verification commands and the AI declaration are recorded in the report.
+The remaining required deliverable is your 3-5-minute narrated defense video;
+use the [video outline](report/video-outline.md). The outline is not a recording.
+For submission, use an archive or cite the exact commit containing the final
+report. The defense recording remains a separate deliverable.
 
 See [the plan](docs/PLAN.md), [ADRs](docs/adr/) and
 [source provenance](docs/references/README.md) for scope and limitations.
