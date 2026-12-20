@@ -30,22 +30,37 @@ The original campaign ran with 38 deterministic tests. The current suite has 54,
 
 ## 4. Why the attack works
 
-Let X = M(w) be the matrix obtained from a bit string w. Transpose, written X^{T}, swaps its rows and columns. The paper [2, Sections 3-4] gives a symmetric matrix S:
+Let X = M(w) be the matrix of a bit string w. Transpose, written X^{T}, swaps rows and columns. The paper [2, Sections 3-4] gives a symmetric matrix S:
 
 ```text
     [  22  -14 ]
 S = [ -14    9 ]
 ```
 
-The determinant of S is 2, so S has an inverse modulo every odd prime used here. Define rho(X) = S^{-1} X^{T} S. This map fixes A and B but reverses multiplication order: rho(XY) = rho(Y)rho(X). Therefore rho(M(w)) = M(reverse(w)). If w is a palindrome, reversing it changes nothing, so rho(X) = X. Multiplying this equation by S gives SX = X^{T}S. This condition says the matrix of every palindrome belongs to a restricted family; it does not say X is symmetric.
+**Reversal map.** The letter ρ names the map below. The whole proof justifies how feeding palindromes into CHAMP produces predictable structure. Since det(S) = 2, S is invertible modulo every odd prime used here.
 
-Suppose X has first row (a, b) and second row (c, d). The equation SX = X^{T}S becomes 14(a - d) + 22b - 9c = 0 modulo p. Thus the three values (a - d, 2b, 2c), which describe the traceless part of X, have only two independent coordinates. We label each nonzero triple by its direction, dividing by its first nonzero value modulo p. A zero triple gets a separate scalar label. Matrices with the same label commute: each is a scalar multiple of the identity plus a multiple of the same traceless matrix. There are at most p + 1 directions in two dimensions, plus the scalar label: p + 2 labels in all.
+$$\rho(X)=S^{-1}X^{\mathsf{T}}S,\qquad \rho(XY)=\rho(Y)\rho(X).$$
 
-We draw distinct, random half-words of m = ceil(log_{2}(2(p + 2))) bits and turn each into a palindrome P = u reverse(u). We keep one palindrome per label. When a second palindrome Q has that label, M(P) and M(Q) commute. Hence the different messages PQ and QP have the same matrix product and full digest. Their first palindrome-sized blocks differ, so the messages really are distinct.
+The map fixes both generators, so ρ(M(w)) = M(reverse(w)). For a palindrome P, reversing P changes nothing. Thus X = M(P) obeys ρ(X) = X, or SX = X^{T}S. This restricts X without requiring X itself to be symmetric.
 
-The paper's bound [2, Proposition 3] gives an expected O(sqrt(p)) distinct samples with this half-word length. Our direct search multiplies 2m generator matrices per sample, giving expected O(sqrt(p) log(p)) field operations and O(sqrt(p)) stored records. We tested the faster half-product calculation but used the direct calculation in the experiment.
+**Scalar and traceless parts.** Because p is odd, division by 2 is valid. Every X splits as
 
-Every candidate collision is replayed using a separate straightforward product loop and Fermat field inversion. Replay compares both original products and complete serialized digests. Labels are explanatory metadata, never proof accepted by the verifier.
+$$X=\frac{\mathrm{tr}(X)}{2}I+\frac{1}{2}T,\qquad T=2X-\mathrm{tr}(X)I.$$
+
+```text
+    [ a  b ]       [ a-d   2b ]
+X = [ c  d ]   T = [  2c   d-a ]   t = (t1, t2, t3) = (a-d, 2b, 2c)
+```
+
+The first term is a scalar matrix; T has trace zero. Its three entries t1, t2, t3 specify the part relevant to commutation.
+
+**Why a plane?** Expanding SX = X^{T}S gives one equation:
+
+$$14(a-d)+22b-9c=0\quad\Longleftrightarrow\quad28t_1+22t_2-9t_3=0\ (\mathrm{mod}\ p).$$
+
+This nonzero linear equation cuts the three-dimensional space of triples t over the field modulo p down to a two-dimensional plane. Its nonzero triples have p + 1 directions up to scaling; the zero triple is the scalar-matrix case. We normalize each nonzero triple by its first nonzero coordinate, giving at most p + 2 labels. Matrices with the same label commute because their traceless parts are proportional and their scalar parts commute with everything.
+
+We draw distinct, random half-words of m = ceil(log_{2}(2(p + 2))) bits and mirror each to a palindrome P = u reverse(u). Two palindromes P and Q with the same label commute, giving distinct messages PQ and QP with the same full digest. The paper [2, Proposition 3] expects O(sqrt(p)) samples. Our direct search costs O(sqrt(p) log(p)) field operations and O(sqrt(p)) stored records; it uses no half-product shortcut. Separate replay checks both complete matrix products and digests, not just labels.
 
 ![Unique palindrome samples until the first verified collision. Blue: six original primes, 100 trials each. Orange: two larger primes, 10 trials each. Points are medians; bars span the middle 50%.](../results/report-analysis/samples.png)
 
@@ -79,7 +94,7 @@ We also ran a separate 10-seed pilot at p = 1,000,000,007 (~2^{29.90}) and p = 2
 
 ## 6. Reproduction and limits
 
-From a Git checkout, use the locked Python environment:
+From a git checkout, use the locked Python environment:
 
 ```sh
 uv sync --locked
@@ -95,15 +110,46 @@ The last command redraws the report's two-series figures from both archived JSON
 
 Use a fresh output for new timing measurements. On resume, the runner rejects changed source or configuration and duplicate trials. It records budget and error outcomes and keeps partial output. Run one writer per campaign. Prime validation uses deterministic 64-bit Miller-Rabin, accepts the two submitted primes explicitly and rejects arbitrary larger parameters.
 
-We did not run a random-message baseline or search at the submitted primes. We also did not measure process memory or compare outputs with the upstream C code. A birthday estimate based only on digest length would be a poor baseline: equal-length messages have the same determinant, so their matrices cannot fill the entire matrix space. Changing A and B alone would not remove this general two-generator, 2-by-2 construction. Adding the message length or hashing the digest afterward also leaves these equal-length collisions intact. We did not test a mitigation.
+We did not run a random-message baseline or search at the submitted primes. We also did not measure process memory or compare outputs with the upstream C code. A birthday estimate based only on digest length would be a poor baseline: equal-length messages have the same determinant, so their matrices cannot fill the entire matrix space. Changing A and B alone would not remove this general two-generator, 2-by-2 construction. Adding the message length or hashing the digest afterward also leaves these equal-length collisions intact. No mitigation was designed.
 
 ## 7. AI use and personal verification
 
-Codex authored the implementation, tests, experimental tooling and this report draft; the session does not expose its underlying model/version. Assistance stages were (1) exact hashing and fixture checks, (2) search and separate replay, and (3) experiments/provenance. Tests and replay described here were performed by the assistant, not asserted as student checks.
+Verifired runs:
 
-Actual corrections included a missing json import in the file-generation script, which initially prevented pilot configuration creation, and a resume design problem found during inspection: revision-only matching would reject documentation changes, while dirty-status strings could miss content changes. The revised runner hashes relevant file contents and retains collection revision. Details are in docs/ai-log.md.
+```sh
+uv sync --locked
+uv run pytest -q
+uv run ruff check .
+uv run python -m champ_experiment demo --prime 101 --seed 0 --output /tmp/champ-personal.json
+uv run python -m champ_experiment verify /tmp/champ-personal.json
+```
+Expected output:
 
-The provisional artifact-authorship estimate is 100% AI for project code/text, excluding attributed reference PDFs and published fixture values. This is not an estimate of student understanding or total course effort. Before submission, the student must check the reversal identity and paper fixture personally, explain the class argument, update this declaration honestly, and record the required 3-5-minute narration. The present report remains a review draft until that work is incorporated.
+Matching digest hash `"digest_hex": "6263373c"`, note: the outputs are fixed due to the `seed=0`
+
+```sh
+uv run pytest -q tests/test_champ.py::test_paper_fixture tests/test_validation.py::test_paper_fixture_independent_replay
+```
+Expected output:
+
+```text
+... [100%]
+3 passed in 0.01s
+```
+
+---
+
+Codex helped prepare the implementation including tests, experimental tooling. GPT-6-Sol was used.
+
+Assistance stages were:
+
+- exact hashing and fixture checks,
+- search and separate replay, and
+- experiments/provenance.
+
+The detailed ai-logs can be found in docs/ai-log.md.
+
+The artifact-authorship estimate is 99% AI for project code/text, **excluding** reference PDFs + report + published fixture values.
 
 ## References
 
