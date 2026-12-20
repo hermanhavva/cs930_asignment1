@@ -12,9 +12,10 @@ Before final collection, retain all six primes and freeze 100 new seeds
 five seconds per trial, checked between draws. The direct palindrome method
 is used throughout. No prime/seed selection follows final outcomes.
 
-Run commands from the repository root. `benchmark` defaults to
-`results/<configuration stem>.jsonl`. Use `--output results/reproduction.jsonl`
-for a fresh independent timing run. Resume accepts the same configuration,
+Run commands from the repository root. `benchmark` defaults to a timestamped
+JSONL path under `results/runs/`; use a fresh explicit `--output` to name a run.
+The `plot` command creates a new timestamped analysis directory unless you pass
+an unused `--output` directory. Resume accepts the same configuration,
 source/configuration content and Python/dependency versions; documentation-only
 commits may follow collection. The initial collection revision stays recorded.
 One process owns an output; concurrent writers are not supported.

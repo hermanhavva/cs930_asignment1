@@ -100,6 +100,11 @@ def read_records(path: Path) -> list[dict]:
     return records
 
 
+def timestamped_run_path(parent: Path, name: str) -> Path:
+    stamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%S%fZ")
+    return parent / "runs" / f"{stamp}-{name}"
+
+
 def run_campaign(config_path: Path, output: Path, *, allow_dirty: bool = False) -> dict:
     config = read_config(config_path)
     revision = _git("rev-parse", "HEAD")
@@ -292,15 +297,15 @@ def summarize(records: list[dict]) -> list[dict]:
     return summary
 
 
-def plot_results(source: Path) -> Path:
+def plot_results(source: Path, output: Path | None = None) -> Path:
     import matplotlib
 
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
     summary = summarize(read_records(source))
-    target = source.parent / (source.stem + "-analysis")
-    target.mkdir(parents=True, exist_ok=True)
+    target = output or timestamped_run_path(source.parent, source.stem + "-analysis")
+    target.mkdir(parents=True, exist_ok=False)
     (target / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     for metric, ylabel, name in [
         ("success_only_samples", "Unique palindrome samples", "samples"),

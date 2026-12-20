@@ -3,6 +3,7 @@ import json
 import pytest
 
 from champ_experiment.experiments import (
+    plot_results,
     read_config,
     read_records,
     run_campaign,
@@ -43,6 +44,20 @@ def test_resume_and_campaign_integrity(tmp_path):
     source.write_text(json.dumps(modified))
     with pytest.raises(ValueError, match="changed"):
         run_campaign(source, output, allow_dirty=True)
+
+
+def test_plot_results_creates_new_directories(tmp_path):
+    source = config(tmp_path)
+    output = tmp_path / "trials.jsonl"
+    run_campaign(source, output, allow_dirty=True)
+    first = plot_results(output)
+    original = (first / "samples.png").read_bytes()
+    second = plot_results(output)
+    assert first != second
+    assert (first / "samples.png").read_bytes() == original
+    assert (second / "summary.json").exists()
+    with pytest.raises(FileExistsError):
+        plot_results(output, first)
 
 
 def test_reject_duplicate_or_broken_records(tmp_path):

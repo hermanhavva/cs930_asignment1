@@ -47,16 +47,22 @@ Campaign collection requires a Git checkout to record revision/provenance.
 Use a fresh output for new timings:
 
 ```sh
-uv run python -m champ_experiment benchmark --config experiments/final.json --output results/reproduction.jsonl
-uv run python -m champ_experiment plot --input results/reproduction.jsonl
+run_file="results/runs/$(date -u +%Y%m%dT%H%M%S)-$$/reproduction.jsonl"
+uv run python -m champ_experiment benchmark --config experiments/final.json --output "$run_file"
+uv run python -m champ_experiment plot --input "$run_file" --output "${run_file%.jsonl}-analysis"
 ```
 
 The archived final campaign used the original collection-time source and
 38-test suite. Tests contribute to the provenance hash, so the expanded suite
-requires a fresh output for collection. The default output is `results/final.jsonl`. Reusing an output resumes it
-without duplicating finished trials. Source/configuration and environment must
+requires a fresh output for collection. Without `--output`, the runner creates a timestamped
+JSONL path under `results/runs/`. Explicitly reusing a campaign output resumes it
+without duplicating finished trials; plotting refuses an existing analysis directory. Source/configuration and environment must
 match the manifest. A docs-only commit may follow collection. One process may
 write each output; incomplete malformed JSONL lines require inspection.
+
+`uv run python report/plot_report.py` redraws the combined figures into another timestamped
+directory under `results/runs/`. The archived figures in `results/report-analysis/` and the
+report PDF keep their existing inputs.
 
 [Campaign design](experiments/README.md) records the pilot and frozen seeds.
 [Raw final data](results/final.jsonl), [manifest](results/final.manifest.json),

@@ -3,6 +3,7 @@
 Run: uv run python report/plot_report.py
 """
 
+import argparse
 import math
 from pathlib import Path
 
@@ -11,10 +12,9 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-from champ_experiment.experiments import read_records, summarize
+from champ_experiment.experiments import read_records, summarize, timestamped_run_path
 
 ROOT = Path(__file__).resolve().parents[1]
-TARGET = ROOT / "results" / "report-analysis"
 
 
 def draw_group(axis, rows, metric, *, color, label, connect):
@@ -46,6 +46,14 @@ def power_label(prime):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--output", type=Path, help="new directory for the redrawn figures"
+    )
+    args = parser.parse_args()
+    target = args.output or timestamped_run_path(ROOT / "results", "report-analysis")
+    if target.exists():
+        parser.error(f"output directory already exists: {target}")
     original = summarize(read_records(ROOT / "results" / "final.jsonl"))
     pilot = summarize(read_records(ROOT / "results" / "larger-primes.jsonl"))
     for rows, expected_primes, expected_trials in (
@@ -58,7 +66,7 @@ def main():
             for row in rows
         ):
             raise ValueError("report figures require complete archived campaigns")
-    TARGET.mkdir(parents=True, exist_ok=True)
+    target.mkdir(parents=True, exist_ok=False)
 
     for metric, ylabel, title, filename in (
         (
@@ -123,8 +131,9 @@ def main():
         axis.set(xlabel="Prime p (approximate powers of 2)", ylabel=ylabel, title=title)
         axis.grid(alpha=0.2)
         axis.legend(fontsize=9, loc="upper left")
-        figure.savefig(TARGET / filename, dpi=180)
+        figure.savefig(target / filename, dpi=180)
         plt.close(figure)
+    print(target)
 
 
 if __name__ == "__main__":

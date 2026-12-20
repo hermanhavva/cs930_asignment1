@@ -28,6 +28,7 @@ def main() -> int:
     benchmark.add_argument("--allow-dirty", action="store_true", help="pilot only")
     plot = sub.add_parser("plot", help="summarize raw trials and generate figures")
     plot.add_argument("--input", type=Path, required=True)
+    plot.add_argument("--output", type=Path, help="new directory for figures")
     args = parser.parse_args()
     try:
         if args.command == "demo":
@@ -49,16 +50,18 @@ def main() -> int:
             print(json.dumps(output, indent=2))
             return 0 if result.certificate else 2
         if args.command == "benchmark":
-            from .experiments import run_campaign
+            from .experiments import run_campaign, timestamped_run_path
 
-            output = args.output or Path("results") / (args.config.stem + ".jsonl")
+            output = args.output or timestamped_run_path(
+                Path("results"), args.config.stem + ".jsonl"
+            )
             result = run_campaign(args.config, output, allow_dirty=args.allow_dirty)
-            print(json.dumps(result, indent=2))
+            print(json.dumps({"output": str(output), **result}, indent=2))
             return 1 if result["outcomes"].get("error", 0) else 0
         if args.command == "plot":
             from .experiments import plot_results
 
-            print(plot_results(args.input))
+            print(plot_results(args.input, args.output))
             return 0
         certificate = Certificate.from_dict(json.loads(args.certificate.read_text()))
         print(json.dumps(asdict(verify(certificate)), indent=2))
