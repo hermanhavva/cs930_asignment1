@@ -1,18 +1,26 @@
 """Build the four-page report from editable Markdown (small supported subset).
 
-Run: uv run --no-project --with reportlab==4.4.9 python report/build_report.py
+Run: uv run --with reportlab==4.4.9 python report/build_report.py
 """
 
+import io
 import re
 from pathlib import Path
 from xml.sax.saxutils import escape
 
+from matplotlib import get_data_path
+from matplotlib.font_manager import FontProperties
+from matplotlib.mathtext import math_to_image
+from PIL import Image as PILImage
 from reportlab.lib import colors
 from reportlab.lib.enums import TA_LEFT
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
 from reportlab.lib.units import mm
+from reportlab.pdfbase import pdfmetrics
+from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.platypus import (
+    HRFlowable,
     Image,
     PageBreak,
     Paragraph,
@@ -24,6 +32,9 @@ from reportlab.platypus import (
 )
 
 ROOT = Path(__file__).resolve().parent
+pdfmetrics.registerFont(
+    TTFont("MathGreek", str(Path(get_data_path()) / "fonts" / "ttf" / "DejaVuSans.ttf"))
+)
 styles = getSampleStyleSheet()
 styles.add(
     ParagraphStyle(
@@ -31,33 +42,57 @@ styles.add(
         fontName="Helvetica",
         fontSize=9.5,
         leading=13,
-        spaceAfter=7,
+        spaceAfter=5,
         alignment=TA_LEFT,
     )
 )
 styles.add(
     ParagraphStyle(
-        "CodeBlock", fontName="Courier", fontSize=7, leading=10, spaceAfter=8
+        "CodeBlock", fontName="Courier", fontSize=7, leading=10, spaceAfter=5
     )
 )
 styles.add(
     ParagraphStyle(
-        "MatrixBlock", fontName="Courier", fontSize=10, leading=14, spaceAfter=8
+        "MatrixBlock", fontName="Courier", fontSize=10, leading=14, spaceAfter=5
     )
+)
+styles.add(
+    ParagraphStyle("ReportBullet", parent=styles["Body"], leftIndent=12, spaceAfter=2)
 )
 styles["Heading1"].fontSize = 20
 styles["Heading1"].leading = 24
 styles["Heading2"].fontSize = 12
 styles["Heading2"].leading = 15
-styles["Heading2"].spaceBefore = 7
-styles["Heading2"].spaceAfter = 6
+styles["Heading2"].spaceBefore = 5
+styles["Heading2"].spaceAfter = 5
 
 
 def inline(text: str) -> str:
     text = escape(text)
+    text = text.replace("ρ", '<font face="MathGreek">ρ</font>')
     text = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", text)
+    text = re.sub(r"`([^`]+)`", r'<font face="Courier" size="8">\1</font>', text)
     text = re.sub(r"\^\{([^{}]+)\}", r"<super>\1</super>", text)
     return re.sub(r"_\{([^{}]+)\}", r"<sub>\1</sub>", text)
+
+
+def equation(text: str) -> Image:
+    png = io.BytesIO()
+    math_to_image(
+        f"${text}$",
+        png,
+        prop=FontProperties(size=11),
+        dpi=180,
+        format="png",
+    )
+    png.seek(0)
+    with PILImage.open(png) as rendered:
+        width_px, height_px = rendered.size
+    scale = min(72 / 180, 470 / width_px)
+    png.seek(0)
+    result = Image(png, width=width_px * scale, height=height_px * scale)
+    result.hAlign = "CENTER"
+    return result
 
 
 def build() -> None:
@@ -71,10 +106,26 @@ def build() -> None:
             continue
         if line == "<!-- pagebreak -->":
             story.append(PageBreak())
+        elif line == "---":
+            story.append(
+                HRFlowable(
+                    width="100%",
+                    thickness=0.5,
+                    color=colors.HexColor("#aebbc8"),
+                    spaceBefore=5,
+                    spaceAfter=9,
+                )
+            )
         elif line.startswith("# "):
             story.append(Paragraph(inline(line[2:]), styles["Heading1"]))
         elif line.startswith("## "):
             story.append(Paragraph(inline(line[3:]), styles["Heading2"]))
+        elif line.startswith("- "):
+            story.append(
+                Paragraph(inline(line[2:]), styles["ReportBullet"], bulletText="•")
+            )
+        elif line.startswith("$$") and line.endswith("$$"):
+            story.extend([equation(line[2:-2]), Spacer(1, 5)])
         elif line.startswith("```"):
             block = []
             index += 1
