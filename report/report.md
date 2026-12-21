@@ -55,12 +55,15 @@ X = [ c  d ]   T = [  2c   d-a ]   t = (t1, t2, t3) = (a-d, 2b, 2c)
 
 The first term is a scalar matrix; T has trace zero. Its three entries t1, t2, t3 specify the part relevant to commutation.
 
-**Why a plane?** Expanding SX = X^{T}S gives one equation:
+**Why a plane?** Expanding the palindrome equation SX = X^{T}S gives equivalent forms:
 
-$$14(a-d)+22b-9c=0\quad\Longleftrightarrow\quad28t_1+22t_2-9t_3=0\ (\mathrm{mod}\ p).$$
+$$14(a-d)+22b-9c = 0\Longleftrightarrow 28t_1+22t_2-9t_3 = 0\ (\mathrm{mod}\ p).$$
+
+**Plane equation in traceless coordinates.**
+
+$$Ax+By+Cz=0,\ (A,B,C)\neq(0,0,0).$$
 
 This nonzero linear equation cuts the three-dimensional space of triples t over the field modulo p down to a two-dimensional plane. Its nonzero triples have p + 1 directions up to scaling; the zero triple is the scalar-matrix case. We normalize each nonzero triple by its first nonzero coordinate, giving at most p + 2 labels. Matrices with the same label commute because their traceless parts are proportional and their scalar parts commute with everything.
-
 We draw distinct, random half-words of m = ceil(log_{2}(2(p + 2))) bits and mirror each to a palindrome P = u reverse(u). Two palindromes P and Q with the same label commute, giving distinct messages PQ and QP with the same full digest. The paper [2, Proposition 3] expects O(sqrt(p)) samples. Our direct search costs O(sqrt(p) log(p)) field operations and O(sqrt(p)) stored records; it uses no half-product shortcut. Separate replay checks both complete matrix products and digests, not just labels.
 
 ![Unique palindrome samples until the first verified collision. Blue: six original primes, 100 trials each. Orange: two larger primes, 10 trials each. Points are medians; bars span the middle 50%.](../results/report-analysis/samples.png)
