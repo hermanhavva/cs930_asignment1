@@ -1,0 +1,10 @@
+Assignment 1 repo link:
+https://github.com/hermanhavva/cs930_asignment1
+Commit hash:
+44d28d7
+Report PDF:
+report/report.pdf
+AI assistance log:
+docs/ai-log.md
+Defense link:
+TO_BE_ADDED_AFTER_RECORDING
