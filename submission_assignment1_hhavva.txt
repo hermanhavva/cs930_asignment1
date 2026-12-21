@@ -1,7 +1,9 @@
 Assignment 1 repo link:
 https://github.com/hermanhavva/cs930_asignment1
-Commit hash:
-44d28d7
+Commit hash (if submitting repository route):
+SET_AFTER_FINAL_PUSH
+Submission archive (if submitting archive route):
+../submission_assignment1_hhavva.zip
 Report PDF:
 report/report.pdf
 AI assistance log:
