@@ -124,7 +124,7 @@
   "code_state": "",
   "working_tree_state": "",
   "command": [
-    "/Users/hermanhavva/Documents/Kse/PostQuantCrypto/cs930_asignment1/src/champ_experiment/__main__.py",
+    "src/champ_experiment/__main__.py",
     "benchmark",
     "--config",
     "experiments/final.json"

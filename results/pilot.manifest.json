@@ -32,7 +32,7 @@
   "code_state": "M src/champ_experiment/__main__.py\n M tests/test_champ.py\n?? experiments/\n?? src/champ_experiment/experiments.py\n?? tests/test_experiments.py",
   "working_tree_state": "M src/champ_experiment/__main__.py\n M tests/test_champ.py\n?? experiments/\n?? results/pilot-analysis/\n?? src/champ_experiment/experiments.py\n?? tests/test_experiments.py",
   "command": [
-    "/Users/hermanhavva/Documents/Kse/PostQuantCrypto/cs930_asignment1/src/champ_experiment/__main__.py",
+    "src/champ_experiment/__main__.py",
     "benchmark",
     "--config",
     "experiments/pilot.json",
